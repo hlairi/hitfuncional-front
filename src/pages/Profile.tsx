@@ -13,11 +13,11 @@ const Profile = () => {
     <div className="min-h-screen bg-background">
       <Header onMenuToggle={() => setSidebarOpen(!sidebarOpen)} />
       
-      <div className="flex">
+      <div className="flex min-h-screen">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         
         <main className="flex-1 p-6 lg:p-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             {/* Header */}
             <div className="mb-8">
               <h1 className="text-3xl font-bold text-foreground mb-2">Perfil de Usuario</h1>
@@ -27,8 +27,8 @@ const Profile = () => {
             </div>
 
             {/* Profile Card */}
-            <div className="glass-card p-8 mb-6">
-              <div className="flex items-start justify-between mb-6">
+            <div className="glass-card p-6 mb-6">
+              <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center space-x-6">
                   <div className="w-20 h-20 gradient-primary rounded-2xl flex items-center justify-center">
                     <User className="w-10 h-10 text-white" />
@@ -57,8 +57,8 @@ const Profile = () => {
               </div>
 
               {/* Profile Information */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-3">
                   <div>
                     <label className="flex items-center space-x-2 text-sm font-medium text-muted-foreground mb-2">
                       <User className="w-4 h-4" />
@@ -96,7 +96,7 @@ const Profile = () => {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div>
                     <label className="flex items-center space-x-2 text-sm font-medium text-muted-foreground mb-2">
                       <User className="w-4 h-4" />
@@ -146,7 +146,7 @@ const Profile = () => {
             {/* Account Status */}
             <div className="glass-card p-6">
               <h3 className="text-lg font-semibold text-foreground mb-4">Estado de la Cuenta</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="flex items-center space-x-3 p-4 border border-border rounded-lg">
                   <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center">
                     <Shield className="w-5 h-5 text-primary" />

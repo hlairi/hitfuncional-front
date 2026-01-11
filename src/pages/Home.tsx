@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Zap, Clock, User, Target, Play, Star } from 'lucide-react';
+import HitLogo from '../components/HitLogo';
+import '../styles/hit-logo.css';
 
 const Home = () => {
   const features = [
@@ -27,10 +29,7 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 gradient-primary rounded-full flex items-center justify-center">
-                <Zap className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-xl font-bold text-foreground">HIT FUNCIONAL</span>
+              <HitLogo className="text-foreground" />
             </div>
             
             <Link 

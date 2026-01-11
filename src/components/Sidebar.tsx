@@ -1,11 +1,13 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { 
-  LayoutDashboard, 
-  User, 
-  BookOpen, 
+import {
+  LayoutDashboard,
+  User,
+  BookOpen,
   Home,
-  X
+  X,
+  Settings
 } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
 
 interface SidebarProps {
   isOpen?: boolean;
@@ -14,6 +16,7 @@ interface SidebarProps {
 
 const Sidebar = ({ isOpen = true, onClose }: SidebarProps) => {
   const location = useLocation();
+  const { user } = useAuth();
 
   const menuItems = [
     {
@@ -33,25 +36,41 @@ const Sidebar = ({ isOpen = true, onClose }: SidebarProps) => {
     },
   ];
 
+  // Agregar gestión de contenido para administradores
+  if (user?.is_admin) {
+    menuItems.push({
+      title: 'Gestión de Contenido',
+      path: '/admin/content',
+      icon: Settings,
+    });
+  }
+
   const isActivePath = (path: string) => location.pathname === path;
 
   return (
     <>
       {/* Mobile Overlay */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 lg:hidden"
           onClick={onClose}
+          aria-label="Cerrar menú lateral"
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && onClose?.()}
         />
       )}
 
       {/* Sidebar */}
-      <aside className={`
-        fixed top-0 left-0 h-full w-64 bg-card border-r border-border z-50 transform transition-transform duration-300 ease-in-out
-        lg:relative lg:translate-x-0 lg:z-auto
-        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
-      `}>
-        <div className="flex items-center justify-between p-6 border-b border-border lg:hidden">
+      <aside
+        className={`
+          fixed top-0 left-0 min-h-screen w-56 sm:w-64 bg-card border-r border-border z-50 transform transition-transform duration-300 ease-in-out
+          lg:relative lg:translate-x-0 lg:z-auto lg:min-h-screen
+          ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        `}
+        aria-label="Menú de navegación principal"
+      >
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border lg:hidden">
           <div className="flex items-center space-x-3">
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <svg className="w-5 h-5 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,12 +84,13 @@ const Sidebar = ({ isOpen = true, onClose }: SidebarProps) => {
           <button
             onClick={onClose}
             className="p-2 rounded-lg hover:bg-muted/50 transition-colors"
+            aria-label="Cerrar menú lateral"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <nav className="p-6">
+        <nav className="p-4 sm:p-6">
           <div className="space-y-2">
             {menuItems.map((item) => {
               const Icon = item.icon;

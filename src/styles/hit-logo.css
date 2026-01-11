@@ -1,0 +1,35 @@
+/* HIT Logo Static Styles */
+
+.hit-logo-static {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  vertical-align: top;
+  height: 72px;
+  overflow: visible;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.hit-logo-static:hover {
+  opacity: 0.8;
+}
+
+.hit-logo-image {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  top: -14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hit-logo-image {
+    height: 80px;
+    top: -10px;
+  }
+}
